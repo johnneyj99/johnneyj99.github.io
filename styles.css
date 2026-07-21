@@ -55,6 +55,40 @@ a {
   border-bottom: 1px solid var(--line);
 }
 
+.system-hud {
+  position: fixed;
+  right: 24px;
+  bottom: 20px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  background: rgba(2, 6, 5, 0.88);
+  color: var(--muted);
+  font-family: Consolas, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.hud-dot,
+.terminal-lamp {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.hud-dot {
+  display: inline-block;
+}
+
+.hud-divider {
+  color: var(--line);
+}
+
 .brand {
   color: var(--accent);
   font-family: Consolas, monospace;
@@ -166,6 +200,72 @@ a {
 .section-copy {
   max-width: 640px;
   padding-top: 36px;
+}
+
+.terminal-panel {
+  max-width: 640px;
+  margin-top: 42px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.42);
+  box-shadow: 0 0 24px rgba(99, 255, 159, 0.08);
+}
+
+.terminal-bar,
+.terminal-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-family: Consolas, monospace;
+  font-size: 0.72rem;
+}
+
+.terminal-state {
+  margin-left: auto;
+  color: var(--accent);
+}
+
+.terminal-output {
+  min-height: 58px;
+  margin: 0;
+  padding: 18px 16px;
+  overflow: auto;
+  color: var(--accent-soft);
+  font: 0.8rem/1.6 Consolas, monospace;
+  white-space: pre-wrap;
+}
+
+.terminal-actions {
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+}
+
+.terminal-command {
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+}
+
+.terminal-command:hover,
+.terminal-command:focus-visible {
+  border-color: var(--line);
+  color: var(--accent);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .lead {
@@ -442,6 +542,14 @@ a {
     width: min(var(--max-width), calc(100% - 32px));
   }
 
+  .system-hud {
+    right: 16px;
+    bottom: 14px;
+    max-width: calc(100% - 32px);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
   .menu-toggle {
     display: block;
   }
@@ -530,5 +638,12 @@ a {
 
   .matrix-canvas {
     display: none;
+  }
+
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

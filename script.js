@@ -7,12 +7,57 @@
   var year = document.getElementById("current-year");
   var canvas = document.querySelector(".matrix-canvas");
   var context = canvas.getContext("2d");
+  var hudTime = document.getElementById("hud-time");
+  var hudViewport = document.getElementById("hud-viewport");
+  var terminalOutput = document.getElementById("terminal-output");
+  var terminalCommands = document.querySelectorAll("[data-terminal-command]");
+  var revealItems = document.querySelectorAll(".reveal");
   var fontSize = 14;
   var columns;
   var drops;
 
   if (year) {
     year.textContent = new Date().getFullYear();
+  }
+
+  function updateHud() {
+    var now = new Date();
+    if (hudTime) {
+      hudTime.textContent = [now.getHours(), now.getMinutes(), now.getSeconds()].map(function (value) {
+        return String(value).padStart(2, "0");
+      }).join(":");
+    }
+    if (hudViewport) {
+      hudViewport.textContent = window.innerWidth + "PX";
+    }
+  }
+
+  updateHud();
+  window.setInterval(updateHud, 1000);
+
+  var terminalMessages = {
+    about: "> affiliation: Samsung Electronics / MX Business Division",
+    game: "> game: worm // target: 100 points",
+    status: "> system: online // matrix: binary stream"
+  };
+  terminalCommands.forEach(function (command) {
+    command.addEventListener("click", function () {
+      terminalOutput.textContent = terminalMessages[command.dataset.terminalCommand];
+    });
+  });
+
+  if (window.IntersectionObserver && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var revealObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    revealItems.forEach(function (item) { revealObserver.observe(item); });
+  } else {
+    revealItems.forEach(function (item) { item.classList.add("is-visible"); });
   }
 
   if (menuButton && navigation) {
