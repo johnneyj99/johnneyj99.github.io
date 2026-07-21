@@ -5,6 +5,7 @@
   var navigation = document.querySelector(".site-nav");
   var navigationLinks = document.querySelectorAll(".nav-link");
   var year = document.getElementById("current-year");
+  var binarySignal = document.getElementById("binary-signal");
   var canvas = document.querySelector(".matrix-canvas");
   var context = canvas.getContext("2d");
   var fontSize = 14;
@@ -14,6 +15,18 @@
   if (year) {
     year.textContent = new Date().getFullYear();
   }
+
+  function renderBinarySignal() {
+    if (!binarySignal) {
+      return;
+    }
+    binarySignal.textContent = Array.from({ length: 32 }, function () {
+      return Math.random() > 0.5 ? "1" : "0";
+    }).join("");
+  }
+
+  renderBinarySignal();
+  window.setInterval(renderBinarySignal, 1200);
 
   if (menuButton && navigation) {
     menuButton.addEventListener("click", function () {
