@@ -1,128 +1,35 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Professional profile.">
-    <title>Professional Profile</title>
+    <meta name="description" content="&#xD504;&#xB85C;&#xD544;">
+    <title>&#xD504;&#xB85C;&#xD544;</title>
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
     <canvas class="matrix-canvas" aria-hidden="true"></canvas>
-
     <header class="site-header">
-      <a class="brand" href="#home" aria-label="Home">PROFILE<span>_</span></a>
-      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span class="sr-only">Toggle navigation</span>
-      </button>
-      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
-        <a class="nav-link is-active" href="#home">Home</a>
-        <a class="nav-link" href="#about">About</a>
-        <a class="nav-link" href="#work">Work</a>
-        <a class="nav-link" href="#games">Games</a>
-        <a class="nav-link" href="#contact">Contact</a>
+      <a class="brand" href="#home" aria-label="&#xD648;">PROFILE<span>_</span></a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false"><span></span><span></span><span></span><span class="sr-only">&#xBA54;&#xB274; &#xC5F4;&#xAE30;</span></button>
+      <nav id="site-nav" class="site-nav" aria-label="&#xC8FC;&#xC694; &#xBA54;&#xB274;">
+        <a class="nav-link is-active" href="#home">&#xD648;</a><a class="nav-link" href="#about">&#xC18C;&#xAC1C;</a><a class="nav-link" href="#work">&#xACBD;&#xB825;</a><a class="nav-link" href="#games">&#xAC8C;&#xC784;</a><a class="nav-link" href="#contact">&#xC5F0;&#xB77D;&#xCC98;</a>
       </nav>
     </header>
-
     <main>
-      <section id="home" class="hero section-shell" aria-labelledby="hero-title">
-        <p class="eyebrow">SYSTEM PROFILE / 01</p>
-        <h1 id="hero-title">Professional<br><span>Profile</span></h1>
-        <p id="binary-signal" class="hero-mark" aria-hidden="true"></p>
-      </section>
-
-      <section id="about" class="content-section section-shell" aria-labelledby="about-title">
-        <div class="section-heading">
-          <p class="eyebrow">PROFILE MODULE / 02</p>
-          <h2 id="about-title">About</h2>
-        </div>
-        <div class="section-copy">
-          <p class="lead">[사람 확인 필요]</p>
-          <p class="muted-copy">Public profile details are intentionally withheld.</p>
+      <section id="home" class="hero section-shell" aria-labelledby="hero-title"><p class="eyebrow">&#xC2DC;&#xC2A4;&#xD15C; &#xD504;&#xB85C;&#xD544; / 01</p><h1 id="hero-title">&#xD504;&#xB85C;&#xD544;</h1></section>
+      <section id="about" class="content-section section-shell" aria-labelledby="about-title"><div class="section-heading"><p class="eyebrow">&#xD504;&#xB85C;&#xD544; &#xBAA8;&#xB4C8; / 02</p><h2 id="about-title">&#xC18C;&#xAC1C;</h2></div><div class="section-copy"><p class="lead">&#xC18C;&#xC18D;: &#xC0BC;&#xC131;</p><p class="muted-copy" aria-hidden="true">&nbsp;</p></div></section>
+      <section id="work" class="content-section section-shell" aria-labelledby="work-title"><div class="section-heading"><p class="eyebrow">&#xACBD;&#xB825; &#xBAA8;&#xB4C8; / 03</p><h2 id="work-title">&#xACBD;&#xB825;</h2></div><div class="work-grid"><article class="work-item"><p class="work-index">01</p><h3>&#xD504;&#xB85C;&#xC81D;&#xD2B8;</h3><p aria-hidden="true">&nbsp;</p></article><article class="work-item"><p class="work-index">02</p><h3>&#xACBD;&#xD5D8;</h3><p aria-hidden="true">&nbsp;</p></article><article class="work-item"><p class="work-index">03</p><h3>&#xC5F0;&#xAD6C;</h3><p aria-hidden="true">&nbsp;</p></article></div></section>
+      <section id="games" class="games section-shell" aria-labelledby="games-title"><div class="section-heading"><p class="eyebrow">&#xC2DC;&#xC2A4;&#xD15C; &#xBAA8;&#xB4C8; / 04</p><h2 id="games-title">&#xAC8C;&#xC784;</h2></div>
+        <div id="game-root" class="game-stage" aria-label="&#xC9C0;&#xB801;&#xC774; &#xAC8C;&#xC784;"><div class="game-toolbar"><div><p class="eyebrow">&#xC9C0;&#xB801;&#xC774; / LIVE</p><p id="game-status" class="game-status" role="status" aria-live="polite">&#xC900;&#xBE44;</p></div><div class="game-stats" aria-label="&#xAC8C;&#xC784; &#xD1B5;&#xACC4;"><span>&#xC810;&#xC218; <strong id="score-value">0</strong></span><span>&#xCD5C;&#xACE0; &#xC810;&#xC218; <strong id="best-value">0</strong></span></div></div>
+          <div class="game-layout"><div id="game-board" class="game-board" role="application" aria-label="&#xC9C0;&#xB801;&#xC774; &#xAC8C;&#xC784; &#xBCF4;&#xB4DC;" tabindex="0"></div><div class="game-side"><button id="start-button" class="game-button game-button-primary" type="button">&#xC2DC;&#xC791;</button><button id="pause-button" class="game-button" type="button" disabled>&#xC77C;&#xC2DC;&#xC815;&#xC9C0;</button><button id="restart-button" class="game-button" type="button">&#xC7AC;&#xC2DC;&#xC791;</button><p class="game-note">100&#xC810;&#xC744; &#xB2EC;&#xC131;&#xD558;&#xC138;&#xC694;.</p></div></div>
+          <div id="game-overlay" class="game-overlay" hidden role="dialog" aria-live="assertive" aria-labelledby="game-overlay-title"><p class="eyebrow">&#xD50C;&#xB808;&#xC774; &#xC885;&#xB8CC;</p><h3 id="game-overlay-title">&#xAC8C;&#xC784; &#xC624;&#xBC84;</h3><p id="game-overlay-message">&#xC7AC;&#xC2DC;&#xC791;&#xD558;&#xC5EC; &#xB2E4;&#xC2DC; &#xD50C;&#xB808;&#xC774;&#xD558;&#xC138;&#xC694;.</p><button id="overlay-restart-button" class="game-button game-button-primary" type="button">&#xC7AC;&#xC2DC;&#xC791;</button></div>
+          <div class="control-pad" aria-label="&#xD130;&#xCE58; &#xC870;&#xC791;"><span></span><button class="control-button" type="button" data-direction="up" aria-label="&#xC704;&#xB85C; &#xC774;&#xB3D9;">&#8593;</button><span></span><button class="control-button" type="button" data-direction="left" aria-label="&#xC67C;&#xCABD;&#xC73C;&#xB85C; &#xC774;&#xB3D9;">&#8592;</button><button class="control-button" type="button" data-direction="down" aria-label="&#xC544;&#xB798;&#xB85C; &#xC774;&#xB3D9;">&#8595;</button><button class="control-button" type="button" data-direction="right" aria-label="&#xC624;&#xB978;&#xCABD;&#xC73C;&#xB85C; &#xC774;&#xB3D9;">&#8594;</button></div>
         </div>
       </section>
-
-      <section id="work" class="content-section section-shell" aria-labelledby="work-title">
-        <div class="section-heading">
-          <p class="eyebrow">WORK MODULE / 03</p>
-          <h2 id="work-title">Work</h2>
-        </div>
-        <div class="work-grid">
-          <article class="work-item">
-            <p class="work-index">01</p>
-            <h3>Projects</h3>
-            <p>[사람 확인 필요]</p>
-          </article>
-          <article class="work-item">
-            <p class="work-index">02</p>
-            <h3>Experience</h3>
-            <p>[사람 확인 필요]</p>
-          </article>
-          <article class="work-item">
-            <p class="work-index">03</p>
-            <h3>Research</h3>
-            <p>[사람 확인 필요]</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="games" class="games section-shell" aria-labelledby="games-title">
-        <div class="section-heading">
-          <p class="eyebrow">SYSTEM MODULE / 04</p>
-          <h2 id="games-title">Games</h2>
-        </div>
-        <div id="game-root" class="game-stage" aria-label="Worm game">
-          <div class="game-toolbar">
-            <div>
-              <p class="eyebrow">WORM / LIVE</p>
-              <p id="game-status" class="game-status" role="status" aria-live="polite">Ready</p>
-            </div>
-            <div class="game-stats" aria-label="Game statistics">
-              <span>Score <strong id="score-value">0</strong></span>
-              <span>Best <strong id="best-value">0</strong></span>
-            </div>
-          </div>
-          <div class="game-layout">
-            <div id="game-board" class="game-board" role="application" aria-label="Worm game board" tabindex="0"></div>
-            <div class="game-side">
-              <button id="start-button" class="game-button game-button-primary" type="button">Start</button>
-              <button id="pause-button" class="game-button" type="button" disabled>Pause</button>
-              <button id="restart-button" class="game-button" type="button">Restart</button>
-              <p class="game-note">Reach 100 points. Food values increase near larger enemies.</p>
-            </div>
-          </div>
-          <div class="control-pad" aria-label="Touch controls">
-            <span></span>
-            <button class="control-button" type="button" data-direction="up" aria-label="Move up">&#8593;</button>
-            <span></span>
-            <button class="control-button" type="button" data-direction="left" aria-label="Move left">&#8592;</button>
-            <button class="control-button" type="button" data-direction="down" aria-label="Move down">&#8595;</button>
-            <button class="control-button" type="button" data-direction="right" aria-label="Move right">&#8594;</button>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" class="content-section section-shell" aria-labelledby="contact-title">
-        <div class="section-heading">
-          <p class="eyebrow">CONTACT MODULE / 05</p>
-          <h2 id="contact-title">Contact</h2>
-        </div>
-        <div class="section-copy">
-          <p class="lead">[사람 확인 필요]</p>
-          <p class="muted-copy">Contact details are intentionally withheld.</p>
-        </div>
-      </section>
+      <section id="contact" class="content-section section-shell" aria-labelledby="contact-title"><div class="section-heading"><p class="eyebrow">&#xC5F0;&#xB77D; &#xBAA8;&#xB4C8; / 05</p><h2 id="contact-title">&#xC5F0;&#xB77D;&#xCC98;</h2></div><div class="section-copy"><p class="lead" aria-hidden="true">&nbsp;</p><p class="muted-copy" aria-hidden="true">&nbsp;</p></div></section>
     </main>
-
-    <footer class="site-footer section-shell">
-      <span>PROFILE_</span>
-      <span aria-label="Current year">© <span id="current-year"></span></span>
-    </footer>
-
-    <script src="script.js"></script>
-    <script src="game.js"></script>
+    <footer class="site-footer section-shell"><span>PROFILE_</span><span aria-label="&#xD604;&#xC7AC; &#xC5F0;&#xB3C4;">&copy; <span id="current-year"></span></span></footer>
+    <script src="script.js"></script><script src="game.js"></script>
   </body>
 </html>

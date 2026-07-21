@@ -12,6 +12,10 @@
   var startButton = document.getElementById("start-button");
   var pauseButton = document.getElementById("pause-button");
   var restartButton = document.getElementById("restart-button");
+  var gameOverlay = document.getElementById("game-overlay");
+  var overlayTitle = document.getElementById("game-overlay-title");
+  var overlayMessage = document.getElementById("game-overlay-message");
+  var overlayRestartButton = document.getElementById("overlay-restart-button");
   var controls = document.querySelectorAll("[data-direction]");
   var snake;
   var food;
@@ -84,8 +88,9 @@
     enemies = [];
     food = { x: 14, y: 6 };
     enemies = createEnemies();
+    gameOverlay.hidden = true;
     render();
-    updateStatus("Ready");
+    updateStatus("준비");
   }
 
   function createBoard() {
@@ -136,7 +141,7 @@
   function updateStatus(message) {
     statusText.textContent = message;
     pauseButton.disabled = !isRunning || isGameOver;
-    pauseButton.textContent = isPaused ? "Resume" : "Pause";
+    pauseButton.textContent = isPaused ? "계속하기" : "일시정지";
     startButton.disabled = isRunning && !isGameOver;
   }
 
@@ -183,7 +188,7 @@
     var ateFood = sameCell(head, food);
     var bodyToCheck = ateFood ? snake : snake.slice(0, -1);
     if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS || inSnake(head, bodyToCheck) || enemyAt(head)) {
-      endGame("Game over");
+      endGame("게임 오버");
       return;
     }
     snake.unshift(head);
@@ -196,17 +201,19 @@
       food = randomCell();
       if (score >= 100) {
         render();
-        endGame("Target reached");
+        endGame("목표 달성");
         return;
       }
-      updateStatus("Food collected");
+      updateStatus("음식 획득");
     } else {
       snake.pop();
     }
     tickCount += 1;
-    enemies.forEach(moveEnemy);
+    if (tickCount % 2 === 0) {
+      enemies.forEach(moveEnemy);
+    }
     if (enemies.some(function (enemy) { return sameCell(enemy, snake[0]); })) {
-      endGame("Game over");
+      endGame("게임 오버");
       return;
     }
     render();
@@ -224,7 +231,7 @@
     if (timerId === null) {
       timerId = window.setInterval(tick, TICK_MS);
     }
-    updateStatus("Running");
+    updateStatus("실행 중");
     board.focus();
   }
 
@@ -237,12 +244,12 @@
       if (timerId === null) {
         timerId = window.setInterval(tick, TICK_MS);
       }
-      updateStatus("Running");
+      updateStatus("실행 중");
     } else {
       isPaused = true;
       window.clearInterval(timerId);
       timerId = null;
-      updateStatus("Paused");
+      updateStatus("일시정지");
     }
   }
 
@@ -252,7 +259,10 @@
     isPaused = false;
     window.clearInterval(timerId);
     timerId = null;
-    updateStatus(message + " · Restart to try again");
+    overlayTitle.textContent = message === "목표 달성" ? "승리" : "게임 오버";
+    overlayMessage.textContent = message === "목표 달성" ? "100점을 달성했습니다." : "플레이가 종료되었습니다.";
+    gameOverlay.hidden = false;
+    updateStatus(message + " · 재시작하여 다시 시도하세요");
     render();
   }
 
@@ -314,6 +324,9 @@
     isRunning = false;
     resetState();
     startGame();
+  });
+  overlayRestartButton.addEventListener("click", function () {
+    restartButton.click();
   });
   document.addEventListener("keydown", handleKey);
   board.addEventListener("touchstart", function (event) {
