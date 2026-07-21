@@ -20,7 +20,10 @@
       </button>
       <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
         <a class="nav-link is-active" href="#home">Home</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#work">Work</a>
         <a class="nav-link" href="#games">Games</a>
+        <a class="nav-link" href="#contact">Contact</a>
       </nav>
     </header>
 
@@ -31,12 +34,86 @@
         <p class="hero-mark">/// SIGNAL · SYSTEMS · MOTION</p>
       </section>
 
+      <section id="about" class="content-section section-shell" aria-labelledby="about-title">
+        <div class="section-heading">
+          <p class="eyebrow">PROFILE MODULE / 02</p>
+          <h2 id="about-title">About</h2>
+        </div>
+        <div class="section-copy">
+          <p class="lead">[사람 확인 필요]</p>
+          <p class="muted-copy">Public profile details are intentionally withheld.</p>
+        </div>
+      </section>
+
+      <section id="work" class="content-section section-shell" aria-labelledby="work-title">
+        <div class="section-heading">
+          <p class="eyebrow">WORK MODULE / 03</p>
+          <h2 id="work-title">Work</h2>
+        </div>
+        <div class="work-grid">
+          <article class="work-item">
+            <p class="work-index">01</p>
+            <h3>Projects</h3>
+            <p>[사람 확인 필요]</p>
+          </article>
+          <article class="work-item">
+            <p class="work-index">02</p>
+            <h3>Experience</h3>
+            <p>[사람 확인 필요]</p>
+          </article>
+          <article class="work-item">
+            <p class="work-index">03</p>
+            <h3>Research</h3>
+            <p>[사람 확인 필요]</p>
+          </article>
+        </div>
+      </section>
+
       <section id="games" class="games section-shell" aria-labelledby="games-title">
         <div class="section-heading">
-          <p class="eyebrow">SYSTEM MODULE / 02</p>
+          <p class="eyebrow">SYSTEM MODULE / 04</p>
           <h2 id="games-title">Games</h2>
         </div>
-        <div id="game-root" class="game-stage" aria-label="Games module"></div>
+        <div id="game-root" class="game-stage" aria-label="Worm game">
+          <div class="game-toolbar">
+            <div>
+              <p class="eyebrow">WORM / LIVE</p>
+              <p id="game-status" class="game-status" role="status" aria-live="polite">Ready</p>
+            </div>
+            <div class="game-stats" aria-label="Game statistics">
+              <span>Score <strong id="score-value">0</strong></span>
+              <span>Best <strong id="best-value">0</strong></span>
+            </div>
+          </div>
+          <div class="game-layout">
+            <div id="game-board" class="game-board" role="application" aria-label="Worm game board" tabindex="0"></div>
+            <div class="game-side">
+              <button id="start-button" class="game-button game-button-primary" type="button">Start</button>
+              <button id="pause-button" class="game-button" type="button" disabled>Pause</button>
+              <button id="restart-button" class="game-button" type="button">Restart</button>
+              <p class="game-note">Reach 100 points. Food values increase near larger enemies.</p>
+            </div>
+          </div>
+          <div class="control-pad" aria-label="Touch controls">
+            <span></span>
+            <button class="control-button" type="button" data-direction="up" aria-label="Move up">&#8593;</button>
+            <span></span>
+            <button class="control-button" type="button" data-direction="left" aria-label="Move left">&#8592;</button>
+            <button class="control-button" type="button" data-direction="down" aria-label="Move down">&#8595;</button>
+            <button class="control-button" type="button" data-direction="right" aria-label="Move right">&#8594;</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="content-section section-shell" aria-labelledby="contact-title">
+        <div class="section-heading">
+          <p class="eyebrow">CONTACT MODULE / 05</p>
+          <h2 id="contact-title">Contact</h2>
+        </div>
+        <div class="section-copy">
+          <p class="lead">[사람 확인 필요]</p>
+          <p class="muted-copy">Contact details are intentionally withheld.</p>
+        </div>
       </section>
     </main>
 
@@ -46,5 +123,6 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="game.js"></script>
   </body>
 </html>

@@ -158,6 +158,65 @@ a {
   border-top: 1px solid var(--line);
 }
 
+.content-section {
+  padding-block: 88px 96px;
+  border-top: 1px solid var(--line);
+}
+
+.section-copy {
+  max-width: 640px;
+  padding-top: 36px;
+}
+
+.lead {
+  margin: 0;
+  color: var(--accent-soft);
+  font-family: Consolas, monospace;
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+}
+
+.muted-copy {
+  max-width: 420px;
+  margin: 18px 0 0;
+  color: var(--muted);
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 36px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.work-item {
+  min-height: 220px;
+  padding: 24px;
+  background: var(--surface);
+}
+
+.work-index {
+  margin: 0 0 54px;
+  color: var(--accent);
+  font-family: Consolas, monospace;
+  font-size: 0.75rem;
+}
+
+.work-item h3 {
+  margin: 0;
+  color: var(--accent-soft);
+  font-family: Consolas, monospace;
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.work-item p:last-child {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .section-heading {
   display: flex;
   align-items: end;
@@ -175,10 +234,148 @@ a {
 }
 
 .game-stage {
-  min-height: 240px;
   margin-top: 36px;
   border: 1px dashed var(--line);
   background: var(--surface);
+}
+
+.game-toolbar,
+.game-layout {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.game-toolbar {
+  align-items: start;
+  padding: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.game-status {
+  margin: 8px 0 0;
+  color: var(--accent-soft);
+  font-family: Consolas, monospace;
+  font-size: 0.9rem;
+}
+
+.game-stats {
+  display: flex;
+  gap: 20px;
+  color: var(--muted);
+  font-family: Consolas, monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.game-stats strong {
+  margin-left: 6px;
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.game-layout {
+  align-items: start;
+  padding: 24px;
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  grid-template-rows: repeat(12, minmax(0, 1fr));
+  width: min(100%, 720px);
+  aspect-ratio: 5 / 3;
+  border: 1px solid var(--line);
+  background-color: rgba(0, 0, 0, 0.42);
+  background-image: linear-gradient(rgba(127, 255, 180, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(127, 255, 180, 0.06) 1px, transparent 1px);
+  background-size: 5% 8.333%;
+  touch-action: none;
+  user-select: none;
+}
+
+.game-cell {
+  min-width: 0;
+  min-height: 0;
+}
+
+.game-cell.snake {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(99, 255, 159, 0.7);
+}
+
+.game-cell.snake-head {
+  background: #e5ffef;
+}
+
+.game-cell.food {
+  border-radius: 50%;
+  background: #d5ff57;
+  box-shadow: 0 0 14px rgba(213, 255, 87, 0.8);
+}
+
+.game-cell.enemy {
+  border-radius: 50%;
+  background: #ff6b6b;
+  box-shadow: 0 0 12px rgba(255, 107, 107, 0.65);
+}
+
+.game-cell.enemy-large {
+  transform: scale(1.25);
+  background: #ff9f43;
+}
+
+.game-side {
+  display: grid;
+  width: 132px;
+  flex: 0 0 132px;
+  gap: 10px;
+}
+
+.game-button,
+.control-button {
+  min-height: 42px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--accent-soft);
+  cursor: pointer;
+  font: inherit;
+}
+
+.game-button:hover,
+.game-button:focus-visible,
+.control-button:hover,
+.control-button:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.game-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.game-button-primary {
+  background: rgba(99, 255, 159, 0.12);
+}
+
+.game-note {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.control-pad {
+  display: none;
+  grid-template-columns: repeat(3, 48px);
+  justify-content: center;
+  gap: 6px;
+  padding: 0 24px 24px;
+}
+
+.control-button {
+  min-height: 48px;
+  font-size: 1.2rem;
 }
 
 .site-footer {
@@ -257,8 +454,40 @@ a {
     display: block;
   }
 
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+
   .section-heading .eyebrow {
     margin-bottom: 14px;
+  }
+
+  .game-toolbar,
+  .game-layout {
+    display: block;
+  }
+
+  .game-stats {
+    margin-top: 18px;
+  }
+
+  .game-board {
+    width: 100%;
+  }
+
+  .game-side {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+    margin-top: 18px;
+  }
+
+  .game-note {
+    grid-column: 1 / -1;
+  }
+
+  .control-pad {
+    display: grid;
   }
 }
 
